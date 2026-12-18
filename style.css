@@ -64,7 +64,7 @@ h3 { font: 700 1.05rem/1.35 var(--sans); margin: 0; display: inline; }
 p, ul, ol { max-width: var(--measure); }
 li { margin: 6px 0; }
 code { font: .9em var(--mono); background: var(--paper-2); padding: .1em .35em; border-radius: 4px; }
-.note { border-left: 3px solid var(--accent); background: var(--paper-2); padding: 10px 14px; font-size: .95rem; }
+.note { border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); padding: 10px 14px; font-size: .95rem; }
 
 ul.ticks { list-style: none; padding: 0; }
 ul.ticks li { padding-left: 1.4em; position: relative; }
