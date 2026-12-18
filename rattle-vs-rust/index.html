@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattle vs Rust: How Anthropic&#x27;s Language Compares</title>
+<meta name="description" content="Rattle vs Rust compared: syntax, memory safety, proofs, compile speed, platforms and maturity. How Anthropic&#x27;s Rattle builds on Rust, and whether Rust developers should learn it.">
+<meta name="keywords" content="Rattle vs Rust, Rattle Rust, Anthropic Rattle Rust, Rust with proofs, verified Rust">
+<meta name="author" content="Euan Smith">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://euansmith2.github.io/learn-rattle/rattle-vs-rust/">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn Rattle: an unofficial guide to Anthropic's programming language">
+<meta property="og:title" content="Rattle vs Rust: How Anthropic&#x27;s Language Compares">
+<meta property="og:description" content="Rattle vs Rust compared: syntax, memory safety, proofs, compile speed, platforms and maturity. How Anthropic&#x27;s Rattle builds on Rust, and whether Rust developers should learn it.">
+<meta property="og:url" content="https://euansmith2.github.io/learn-rattle/rattle-vs-rust/">
+<meta property="og:image" content="https://euansmith2.github.io/learn-rattle/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rattle, Anthropic's programming language: an unofficial plain-English guide">
+<meta property="article:modified_time" content="2026-12-18T22:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rattle vs Rust: How Anthropic&#x27;s Language Compares">
+<meta name="twitter:description" content="Rattle vs Rust compared: syntax, memory safety, proofs, compile speed, platforms and maturity. How Anthropic&#x27;s Rattle builds on Rust, and whether Rust developers should learn it.">
+<meta name="twitter:image" content="https://euansmith2.github.io/learn-rattle/og.png">
+<link rel="icon" href="/learn-rattle/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/learn-rattle/style.css">
+<link rel="alternate" type="text/plain" href="https://euansmith2.github.io/learn-rattle/llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://euansmith2.github.io/learn-rattle/#site", "url": "https://euansmith2.github.io/learn-rattle/", "name": "Learn Rattle: an unofficial guide to Anthropic's programming language", "description": "What is Rattle, Anthropic's new Rust-like programming language? A plain-English guide to Rattle and AnTT: what it does, how it compares to Rust, how to install it, and how it works with AI agents.", "inLanguage": "en"}, {"@type": "TechArticle", "@id": "https://euansmith2.github.io/learn-rattle/rattle-vs-rust/#page", "url": "https://euansmith2.github.io/learn-rattle/rattle-vs-rust/", "headline": "Rattle vs Rust: what's the difference?", "description": "Rattle vs Rust compared: syntax, memory safety, proofs, compile speed, platforms and maturity. How Anthropic's Rattle builds on Rust, and whether Rust developers should learn it.", "dateModified": "2026-12-18T22:00:00+00:00", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Euan Smith", "url": "https://euansmith.net"}, "isPartOf": {"@id": "https://euansmith2.github.io/learn-rattle/#site"}, "about": {"@type": "ComputerLanguage", "name": "Rattle", "alternateName": ["Rattle programming language", "Anthropic Rattle", "Rattle lang"], "url": "https://github.com/anthropics/rattle", "creator": {"@type": "Organization", "name": "Anthropic", "url": "https://www.anthropic.com"}, "license": "https://www.apache.org/licenses/LICENSE-2.0"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rattle guide", "item": "https://euansmith2.github.io/learn-rattle/"}, {"@type": "ListItem", "position": 2, "name": "Rattle vs Rust", "item": "https://euansmith2.github.io/learn-rattle/rattle-vs-rust/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Rattle a fork of Rust?", "acceptedAnswer": {"@type": "Answer", "text": "Not a fork of the Rust compiler. Rattle has its own compiler, but its syntax, type system, intermediate representation (MIR) and standard library all follow Rust's, and its borrow checker follows Polonius."}}, {"@type": "Question", "name": "Is Rattle faster than Rust?", "acceptedAnswer": {"@type": "Answer", "text": "Anthropic aims for debug builds 10 times faster than Rust's, and says its verified O3 backend is competitive with LLVM O3. Its verified zlib decompressed files about 1.5 times as fast as libdeflate in a preliminary benchmark."}}, {"@type": "Question", "name": "Does Rattle use Cargo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rattle builds with Bazel and has no package registry yet."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/learn-rattle/"><span class="mark" aria-hidden="true">⟡</span> learn rattle</a>
+    <nav class="site-nav" aria-label="Guide"><a href="/learn-rattle/">Overview</a><a href="/learn-rattle/rattle-vs-rust/" aria-current="page">Rattle vs Rust</a><a href="/learn-rattle/install/">Install</a><a href="/learn-rattle/hello-world/">Hello world</a><a href="/learn-rattle/ai/">Rattle + AI</a><a href="/learn-rattle/resources/">Resources</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<article>
+<p class="kicker">Comparison</p>
+<h1>Rattle vs Rust: what's the difference?</h1>
+<p class="lede">Rattle borrows almost everything from Rust, then adds the one thing Rust can't do on its own: prove that your code is correct. Here's how the two compare.</p>
+<p class="meta">Updated 18 December 2026 · Every fact links back to <a href="https://github.com/anthropics/rattle">Anthropic's repository</a></p>
+
+<section>
+<h2>The short answer</h2>
+<p>Rattle is Rust with proofs. Anthropic built it on Rust's syntax, type system, compiler design and standard library, so Rust code looks almost the same in Rattle. The <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">official guide</a> opens with: "Rattle should feel familiar if you know Rust." The difference is what the compiler is willing to check for you.</p>
+</section>
+
+<section>
+<h2>Side by side</h2>
+<div class="scroll"><table class="compare">
+<thead><tr><th scope="col"></th><th scope="col">Rust</th><th scope="col">Rattle</th></tr></thead>
+<tbody>
+<tr><th scope="row">Syntax</th><td>Rust</td><td>Rust's, plus contracts (<code>requires</code>, <code>ensures</code>)</td></tr>
+<tr><th scope="row">Ownership and borrowing</th><td>Yes</td><td>Yes, following Rust's</td></tr>
+<tr><th scope="row">Memory safety</th><td>Checked by the type system, except inside <code>unsafe</code></td><td>Proved, including inside <code>unsafe</code></td></tr>
+<tr><th scope="row">Proving code is correct</th><td>Not built in (external tools exist)</td><td>Built in: contracts and proofs in AnTT</td></tr>
+<tr><th scope="row">What the guarantee covers</th><td>Your source code</td><td>The compiled executable, via a verified backend</td></tr>
+<tr><th scope="row">Compile speed</th><td>Known for slow builds</td><td>Aims for 10× faster debug builds than Rust</td></tr>
+<tr><th scope="row">Optimised output</th><td>LLVM</td><td>Its own verified, self-hosted O3 backend, which Anthropic says is competitive with LLVM O3</td></tr>
+<tr><th scope="row">Platforms</th><td>Almost everywhere</td><td>x86-64 Linux only</td></tr>
+<tr><th scope="row">Packages</th><td>Cargo and crates.io</td><td>Bazel, no package registry yet</td></tr>
+<tr><th scope="row">Maturity</th><td>Stable since 2015</td><td>Research preview, December 2026</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section>
+<h2>Can Rattle run my Rust code?</h2>
+<p>A lot of it. Rattle has a "Rust dialect": put <code>#![dialect(Rust)]</code> at the top of a file, or use a <code>.rs</code> file. Anthropic's <a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/first_programs">first programs</a> are ordinary Rust programs where the only edit is that first line, and Rattle proves each one is safe without any extra proofs written by hand.</p>
+<p>Safe isn't the same as correct, though. The guide is clear that a program checked this way "may still panic, run forever or print the wrong answer." To prove it does the right thing, you add contracts.</p>
+</section>
+
+<section>
+<h2>Where Rattle goes further</h2>
+<p>In Rust, a function that reads from a list checks the index at runtime and panics if it's out of range. In Rattle, the function can state that the index must be in range and skip the check, because every caller has to prove it. This example is straight from Anthropic's <a href="https://github.com/anthropics/rattle#readme">README</a>:</p>
+<figure class="code"><figcaption>From anthropics/rattle: a Vec accessor with no bounds check</figcaption><pre><code class="language-rattle">#[total]
+pub fn at(&amp;self, index: usize) -&gt; &amp;T
+    requires { index &lt; length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &amp;*self.buffer.as_ptr().add(index) }
+}</code></pre></figure>
+<p><code>requires</code> is what the caller must prove, <code>ensures</code> is what the function promises back, and <code>#[total]</code> says it never panics and always finishes.</p>
+</section>
+
+<section>
+<h2>Should a Rust developer learn Rattle?</h2>
+<p>If you're curious about formal verification, it's the gentlest way in so far, because you don't have to learn a new language to start. If you need something for work, stay with Rust: Rattle is a preview, and Anthropic says it isn't maintained.</p>
+</section>
+<section id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask about Rattle</h2><details><summary><h3>Is Rattle a fork of Rust?</h3></summary><p>Not a fork of the Rust compiler. Rattle has its own compiler, but its syntax, type system, intermediate representation (MIR) and standard library all follow Rust's, and its borrow checker follows Polonius.</p></details><details><summary><h3>Is Rattle faster than Rust?</h3></summary><p>Anthropic aims for debug builds 10 times faster than Rust's, and says its verified O3 backend is competitive with LLVM O3. Its verified zlib decompressed files about 1.5 times as fast as libdeflate in a preliminary benchmark.</p></details><details><summary><h3>Does Rattle use Cargo?</h3></summary><p>No. Rattle builds with Bazel and has no package registry yet.</p></details></section>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>Unofficial.</strong> This guide isn't made, endorsed or reviewed by Anthropic. Rattle is a research preview from Anthropic, released under the Apache 2.0 licence at <a href="https://github.com/anthropics/rattle">github.com/anthropics/rattle</a>. Not to be confused with Rattle, the R data-mining GUI.</p>
+    <p>Written by <a href="https://euansmith.net">Euan Smith</a>. Also by me: <a href="https://github.com/EuanSmith2/rattle-assure">rattle-assure</a>, a checker for what a Rattle program actually proves. Source and corrections: <a href="https://github.com/EuanSmith2/learn-rattle">github.com/EuanSmith2/learn-rattle</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

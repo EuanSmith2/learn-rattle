@@ -1,0 +1,22 @@
+# Learn Rattle
+
+> Unofficial plain-English guide to Rattle, the Rust-like, dependently typed programming language Anthropic released on GitHub on 17 December 2026 (github.com/anthropics/rattle). Rattle lets you attach machine-checked proofs (contracts in AnTT) to code, verified down to the x86-64 executable. Research preview: not maintained, not security audited, not for production, x86-64 Linux only. Not affiliated with Anthropic. Not the R data-mining GUI also called Rattle.
+
+## Pages
+
+- [What is Rattle](https://euansmith2.github.io/learn-rattle/): overview, key facts, demos, FAQ
+- [Rattle vs Rust](https://euansmith2.github.io/learn-rattle/rattle-vs-rust/): comparison table and the Rust dialect
+- [How to install Rattle](https://euansmith2.github.io/learn-rattle/install/): requirements, build commands, Mac and Windows options
+- [Hello world in Rattle](https://euansmith2.github.io/learn-rattle/hello-world/): first program, first contract, crate layout
+- [Rattle and AI agents](https://euansmith2.github.io/learn-rattle/ai/): why it targets AI-written code, Agent Skills, catching proof shortcuts
+- [Resources](https://euansmith2.github.io/learn-rattle/resources/): official docs, news, community projects
+
+## Official sources
+
+- [anthropics/rattle](https://github.com/anthropics/rattle)
+- [Rattle guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md)
+- [Threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md)
+
+## Tools
+
+- [rattle-assure](https://github.com/EuanSmith2/rattle-assure): audits what a Rattle project proves; catches AI agents weakening contracts; MCP server and Agent Skill

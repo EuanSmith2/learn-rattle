@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattle Programming Language by Anthropic: Plain-English Guide</title>
+<meta name="description" content="What is Rattle, Anthropic&#x27;s new Rust-like programming language? A plain-English guide to Rattle and AnTT: what it does, how it compares to Rust, how to install it, and how it works with AI agents.">
+<meta name="keywords" content="Rattle programming language, Anthropic Rattle, Rattle language, Rattle lang, Rattle Anthropic GitHub, AnTT, verified programming language, Rust-like language">
+<meta name="author" content="Euan Smith">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://euansmith2.github.io/learn-rattle/">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn Rattle: an unofficial guide to Anthropic's programming language">
+<meta property="og:title" content="Rattle Programming Language by Anthropic: Plain-English Guide">
+<meta property="og:description" content="What is Rattle, Anthropic&#x27;s new Rust-like programming language? A plain-English guide to Rattle and AnTT: what it does, how it compares to Rust, how to install it, and how it works with AI agents.">
+<meta property="og:url" content="https://euansmith2.github.io/learn-rattle/">
+<meta property="og:image" content="https://euansmith2.github.io/learn-rattle/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rattle, Anthropic's programming language: an unofficial plain-English guide">
+<meta property="article:modified_time" content="2026-12-18T22:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rattle Programming Language by Anthropic: Plain-English Guide">
+<meta name="twitter:description" content="What is Rattle, Anthropic&#x27;s new Rust-like programming language? A plain-English guide to Rattle and AnTT: what it does, how it compares to Rust, how to install it, and how it works with AI agents.">
+<meta name="twitter:image" content="https://euansmith2.github.io/learn-rattle/og.png">
+<link rel="icon" href="/learn-rattle/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/learn-rattle/style.css">
+<link rel="alternate" type="text/plain" href="https://euansmith2.github.io/learn-rattle/llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://euansmith2.github.io/learn-rattle/#site", "url": "https://euansmith2.github.io/learn-rattle/", "name": "Learn Rattle: an unofficial guide to Anthropic's programming language", "description": "What is Rattle, Anthropic's new Rust-like programming language? A plain-English guide to Rattle and AnTT: what it does, how it compares to Rust, how to install it, and how it works with AI agents.", "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://euansmith2.github.io/learn-rattle/#page", "url": "https://euansmith2.github.io/learn-rattle/", "headline": "Rattle, Anthropic's programming language, explained", "description": "What is Rattle, Anthropic's new Rust-like programming language? A plain-English guide to Rattle and AnTT: what it does, how it compares to Rust, how to install it, and how it works with AI agents.", "dateModified": "2026-12-18T22:00:00+00:00", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Euan Smith", "url": "https://euansmith.net"}, "isPartOf": {"@id": "https://euansmith2.github.io/learn-rattle/#site"}, "about": {"@type": "ComputerLanguage", "name": "Rattle", "alternateName": ["Rattle programming language", "Anthropic Rattle", "Rattle lang"], "url": "https://github.com/anthropics/rattle", "creator": {"@type": "Organization", "name": "Anthropic", "url": "https://www.anthropic.com"}, "license": "https://www.apache.org/licenses/LICENSE-2.0"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rattle guide", "item": "https://euansmith2.github.io/learn-rattle/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Rattle programming language?", "acceptedAnswer": {"@type": "Answer", "text": "Rattle is an experimental programming language from Anthropic, published on GitHub on 17 December 2026. It looks and feels like Rust, but you can attach machine-checked proofs to your code showing that it does what it says, all the way down to the machine code it compiles to."}}, {"@type": "Question", "name": "Who made Rattle?", "acceptedAnswer": {"@type": "Answer", "text": "Anthropic, the company behind Claude. The code is at github.com/anthropics/rattle under the Apache 2.0 licence."}}, {"@type": "Question", "name": "Is Rattle ready to use in production?", "acceptedAnswer": {"@type": "Answer", "text": "No. Anthropic calls it a research preview that is not maintained, not security audited and not accepting contributions, and asks people not to use it for production."}}, {"@type": "Question", "name": "Is Rattle the same as Rust?", "acceptedAnswer": {"@type": "Answer", "text": "No, but it's very close on the surface. Rattle follows Rust's syntax, type system and standard library. The difference is that Rattle asks for a proof wherever its type system can't show code is safe, and lets you prove that code is correct as well."}}, {"@type": "Question", "name": "Can I run Rattle on a Mac or Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Rattle currently targets x86-64 Linux only. On a Mac or Windows PC you need an x86-64 Linux machine, such as a cloud development box or WSL2 on an Intel or AMD PC."}}, {"@type": "Question", "name": "Why did Anthropic make Rattle?", "acceptedAnswer": {"@type": "Answer", "text": "Anthropic says formal verification is critical for building correct and secure software once AI models write most code, and designed Rattle so that smarter models can help write the proofs."}}, {"@type": "Question", "name": "What is AnTT?", "acceptedAnswer": {"@type": "Answer", "text": "AnTT is the proof assistant that ships with Rattle. Contracts and proofs for Rattle programs are written in it. Anthropic translated nearly all of Lean's Mathlib into AnTT, over 230,000 theorems."}}, {"@type": "Question", "name": "Is Rattle related to the R package called Rattle?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rattle the R package is an older data-mining GUI. Anthropic's Rattle is an unrelated programming language released in December 2026."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/learn-rattle/"><span class="mark" aria-hidden="true">⟡</span> learn rattle</a>
+    <nav class="site-nav" aria-label="Guide"><a href="/learn-rattle/" aria-current="page">Overview</a><a href="/learn-rattle/rattle-vs-rust/">Rattle vs Rust</a><a href="/learn-rattle/install/">Install</a><a href="/learn-rattle/hello-world/">Hello world</a><a href="/learn-rattle/ai/">Rattle + AI</a><a href="/learn-rattle/resources/">Resources</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<article>
+<p class="kicker">Unofficial guide · Rattle by Anthropic</p>
+<h1>Rattle, Anthropic's programming language, explained</h1>
+<p class="lede">Rattle is a new programming language from Anthropic that looks like Rust and lets a computer check that your code is correct, all the way down to the machine code. Here's what it is, what it can do, and how to try it.</p>
+<p class="meta">Updated 18 December 2026 · Every fact links back to <a href="https://github.com/anthropics/rattle">Anthropic's repository</a></p>
+
+<section aria-labelledby="facts-h">
+<h2 id="facts-h">Rattle at a glance</h2>
+<table class="facts">
+<tr><th scope="row">Made by</th><td>Anthropic</td></tr>
+<tr><th scope="row">Released</th><td>17 December 2026, on <a href="https://github.com/anthropics/rattle">GitHub</a></td></tr>
+<tr><th scope="row">Status</th><td>Research preview. Not maintained, not security audited, not accepting contributions</td></tr>
+<tr><th scope="row">Looks like</th><td>Rust: same syntax, ownership, borrowing, traits and standard library</td></tr>
+<tr><th scope="row">The big idea</th><td>Proofs that your program is correct, checked all the way down to the bytes of the executable</td></tr>
+<tr><th scope="row">Proofs written in</th><td>AnTT, a proof assistant similar to Lean or Agda, which ships with Rattle</td></tr>
+<tr><th scope="row">Runs on</th><td>x86-64 Linux only, for now</td></tr>
+<tr><th scope="row">Licence</th><td>Apache 2.0</td></tr>
+</table>
+</section>
+
+<section aria-labelledby="what-h">
+<h2 id="what-h">What Rattle is, in plain English</h2>
+<p>Most programming languages let you write code and then hope your tests catch the bugs. Rattle lets you write down what a piece of code is supposed to do, as a short contract, and then have a computer check a proof that it always does. Not on the inputs you thought to test, but on every input.</p>
+<p>Other tools can do this too. What's new about Rattle is how far down the check goes. Anthropic's compiler proves that it translates your program to machine code without changing what it means, so the guarantee covers the actual executable that runs, not just the source code you wrote. The <a href="https://github.com/anthropics/rattle#readme">README</a> describes this as verification "all the way down to their executable's bytes running on the target processor."</p>
+<p>And it's built with AI in mind. In Anthropic's words: "We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code." The idea is that as AI writes more code, people will need a way to trust it without reading every line, and a checked proof is that way.</p>
+</section>
+
+<section aria-labelledby="shown-h">
+<h2 id="shown-h">What Anthropic has shown it can do</h2>
+<p>The release came with demos that are each a bit hard to believe. All of these are in the <a href="https://github.com/anthropics/rattle#readme">repository</a>:</p>
+<ul class="ticks">
+<li><strong>A verified zlib</strong> that decompresses files about 1.5× as fast as libdeflate in Anthropic's preliminary benchmark, with even its AVX-512 assembly proved.</li>
+<li><strong>A verified ray tracer</strong>, proved from the physics down to floating point, SIMD and threads.</li>
+<li><strong>A verified compiler</strong> for a small language, whose whole correctness theorem is one line.</li>
+<li><strong>Nearly all of Lean's Mathlib</strong>, over 230,000 theorems, translated into AnTT and checked.</li>
+<li><strong>Linux booting on a formal model of an x86 processor</strong>, running GCC, Python, Java, nginx and Doom.</li>
+</ul>
+</section>
+
+<section aria-labelledby="should-h">
+<h2 id="should-h">Should you use Rattle?</h2>
+<p>To learn and experiment, yes. It's one of the most interesting things to happen to programming languages in years. To ship a product, no. Anthropic says plainly that Rattle and AnTT "both have known holes" and asks people not to use either for production. It also only runs on x86-64 Linux, builds through Bazel, and has no package registry yet.</p>
+</section>
+
+<section aria-labelledby="next-h">
+<h2 id="next-h">Start here</h2>
+<div class="cards"><a class="card" href="/learn-rattle/rattle-vs-rust/"><strong>Rattle vs Rust</strong><span>What's the same, what's different, and why it matters.</span></a><a class="card" href="/learn-rattle/install/"><strong>How to install Rattle</strong><span>Requirements, the build, and what to do on a Mac or Windows.</span></a><a class="card" href="/learn-rattle/hello-world/"><strong>Hello world in Rattle</strong><span>Your first program, then your first contract.</span></a><a class="card" href="/learn-rattle/ai/"><strong>Rattle and AI agents</strong><span>Why it's built for models, and how to point Claude at it.</span></a><a class="card" href="/learn-rattle/resources/"><strong>Rattle resources</strong><span>Official docs, news coverage and community projects.</span></a></div>
+</section>
+<section id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask about Rattle</h2><details><summary><h3>What is the Rattle programming language?</h3></summary><p>Rattle is an experimental programming language from Anthropic, published on GitHub on 17 December 2026. It looks and feels like Rust, but you can attach machine-checked proofs to your code showing that it does what it says, all the way down to the machine code it compiles to.</p></details><details><summary><h3>Who made Rattle?</h3></summary><p>Anthropic, the company behind Claude. The code is at github.com/anthropics/rattle under the Apache 2.0 licence.</p></details><details><summary><h3>Is Rattle ready to use in production?</h3></summary><p>No. Anthropic calls it a research preview that is not maintained, not security audited and not accepting contributions, and asks people not to use it for production.</p></details><details><summary><h3>Is Rattle the same as Rust?</h3></summary><p>No, but it's very close on the surface. Rattle follows Rust's syntax, type system and standard library. The difference is that Rattle asks for a proof wherever its type system can't show code is safe, and lets you prove that code is correct as well.</p></details><details><summary><h3>Can I run Rattle on a Mac or Windows?</h3></summary><p>Not directly. Rattle currently targets x86-64 Linux only. On a Mac or Windows PC you need an x86-64 Linux machine, such as a cloud development box or WSL2 on an Intel or AMD PC.</p></details><details><summary><h3>Why did Anthropic make Rattle?</h3></summary><p>Anthropic says formal verification is critical for building correct and secure software once AI models write most code, and designed Rattle so that smarter models can help write the proofs.</p></details><details><summary><h3>What is AnTT?</h3></summary><p>AnTT is the proof assistant that ships with Rattle. Contracts and proofs for Rattle programs are written in it. Anthropic translated nearly all of Lean's Mathlib into AnTT, over 230,000 theorems.</p></details><details><summary><h3>Is Rattle related to the R package called Rattle?</h3></summary><p>No. Rattle the R package is an older data-mining GUI. Anthropic's Rattle is an unrelated programming language released in December 2026.</p></details></section>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>Unofficial.</strong> This guide isn't made, endorsed or reviewed by Anthropic. Rattle is a research preview from Anthropic, released under the Apache 2.0 licence at <a href="https://github.com/anthropics/rattle">github.com/anthropics/rattle</a>. Not to be confused with Rattle, the R data-mining GUI.</p>
+    <p>Written by <a href="https://euansmith.net">Euan Smith</a>. Also by me: <a href="https://github.com/EuanSmith2/rattle-assure">rattle-assure</a>, a checker for what a Rattle program actually proves. Source and corrections: <a href="https://github.com/EuanSmith2/learn-rattle">github.com/EuanSmith2/learn-rattle</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

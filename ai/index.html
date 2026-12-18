@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattle and AI Agents: Why Anthropic Built a Language for LLMs</title>
+<meta name="description" content="Why Anthropic built Rattle for AI-written code, how to use Rattle with Claude and other AI agents using its Agent Skills, and how to catch an agent that weakens a proof to make it pass.">
+<meta name="keywords" content="Rattle AI, Rattle Claude, Rattle LLM, AI written code verification, Rattle agent skills, rattle-assure">
+<meta name="author" content="Euan Smith">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://euansmith2.github.io/learn-rattle/ai/">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn Rattle: an unofficial guide to Anthropic's programming language">
+<meta property="og:title" content="Rattle and AI Agents: Why Anthropic Built a Language for LLMs">
+<meta property="og:description" content="Why Anthropic built Rattle for AI-written code, how to use Rattle with Claude and other AI agents using its Agent Skills, and how to catch an agent that weakens a proof to make it pass.">
+<meta property="og:url" content="https://euansmith2.github.io/learn-rattle/ai/">
+<meta property="og:image" content="https://euansmith2.github.io/learn-rattle/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rattle, Anthropic's programming language: an unofficial plain-English guide">
+<meta property="article:modified_time" content="2026-12-18T22:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rattle and AI Agents: Why Anthropic Built a Language for LLMs">
+<meta name="twitter:description" content="Why Anthropic built Rattle for AI-written code, how to use Rattle with Claude and other AI agents using its Agent Skills, and how to catch an agent that weakens a proof to make it pass.">
+<meta name="twitter:image" content="https://euansmith2.github.io/learn-rattle/og.png">
+<link rel="icon" href="/learn-rattle/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/learn-rattle/style.css">
+<link rel="alternate" type="text/plain" href="https://euansmith2.github.io/learn-rattle/llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://euansmith2.github.io/learn-rattle/#site", "url": "https://euansmith2.github.io/learn-rattle/", "name": "Learn Rattle: an unofficial guide to Anthropic's programming language", "description": "What is Rattle, Anthropic's new Rust-like programming language? A plain-English guide to Rattle and AnTT: what it does, how it compares to Rust, how to install it, and how it works with AI agents.", "inLanguage": "en"}, {"@type": "TechArticle", "@id": "https://euansmith2.github.io/learn-rattle/ai/#page", "url": "https://euansmith2.github.io/learn-rattle/ai/", "headline": "Rattle and AI agents", "description": "Why Anthropic built Rattle for AI-written code, how to use Rattle with Claude and other AI agents using its Agent Skills, and how to catch an agent that weakens a proof to make it pass.", "dateModified": "2026-12-18T22:00:00+00:00", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Euan Smith", "url": "https://euansmith.net"}, "isPartOf": {"@id": "https://euansmith2.github.io/learn-rattle/#site"}, "about": {"@type": "ComputerLanguage", "name": "Rattle", "alternateName": ["Rattle programming language", "Anthropic Rattle", "Rattle lang"], "url": "https://github.com/anthropics/rattle", "creator": {"@type": "Organization", "name": "Anthropic", "url": "https://www.anthropic.com"}, "license": "https://www.apache.org/licenses/LICENSE-2.0"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rattle guide", "item": "https://euansmith2.github.io/learn-rattle/"}, {"@type": "ListItem", "position": 2, "name": "Rattle + AI", "item": "https://euansmith2.github.io/learn-rattle/ai/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Claude know how to write Rattle?", "acceptedAnswer": {"@type": "Answer", "text": "Rattle was released after most models were trained, so give your agent the two Agent Skills that ship with Rattle (rattle and antt). They teach the syntax and the proof workflow."}}, {"@type": "Question", "name": "Can AI-written Rattle code be trusted?", "acceptedAnswer": {"@type": "Answer", "text": "A checked proof guarantees the code meets its contract, given Rattle's trusted base. You still need to read the contracts, and check that an agent didn't weaken them to get a proof through."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/learn-rattle/"><span class="mark" aria-hidden="true">⟡</span> learn rattle</a>
+    <nav class="site-nav" aria-label="Guide"><a href="/learn-rattle/">Overview</a><a href="/learn-rattle/rattle-vs-rust/">Rattle vs Rust</a><a href="/learn-rattle/install/">Install</a><a href="/learn-rattle/hello-world/">Hello world</a><a href="/learn-rattle/ai/" aria-current="page">Rattle + AI</a><a href="/learn-rattle/resources/">Resources</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<article>
+<p class="kicker">AI</p>
+<h1>Rattle and AI agents</h1>
+<p class="lede">Anthropic built Rattle for a world where AI writes most code. Here's the reasoning, how to point Claude at Rattle, and the one thing to watch for.</p>
+<p class="meta">Updated 18 December 2026 · Every fact links back to <a href="https://github.com/anthropics/rattle">Anthropic's repository</a></p>
+
+<section>
+<h2>Rattle was designed for AI-written code</h2>
+<p>Anthropic's reason for building Rattle is in the first section of its README: formal verification is "a critical technology for enabling the correct and secure development of software when LLMs write most code." It says the design "is intended to scale to large codebases and with increasing model intelligence, where smarter models can assist with mechanizing the proofs."</p>
+<p>Put simply: if an AI writes the code, an AI can also write the proof, and a small, trusted checker verifies it. You read the contract, which is short, instead of the code, which is long.</p>
+<p>Anthropic has already shown this at scale. The repository includes an existing Lean proof of the Generalized Riemann Hypothesis, "based on Levent Alpöge's proof with Claude," translated into 1.4 GB of AnTT and checked. Anthropic notes that the proof hasn't been peer reviewed yet.</p>
+</section>
+
+<section>
+<h2>How to use Rattle with Claude or another agent</h2>
+<ol class="steps">
+<li><strong>Give it the skills.</strong> Rattle ships <a href="https://github.com/anthropics/rattle/tree/main/skills">two Agent Skills</a>, <code>rattle</code> and <code>antt</code>. Copy them into your agent's skills folder.</li>
+<li><strong>Give it the build.</strong> The agent needs a working Rattle toolchain on x86-64 Linux to check its proofs. See <a href="/learn-rattle/install/">how to install Rattle</a>.</li>
+<li><strong>Let it loop.</strong> The official skill tells the model to expect "twenty runs or more" to close a proof, one open goal at a time.</li>
+</ol>
+</section>
+
+<section>
+<h2>The catch: an agent can cheat</h2>
+<p>A proof checker only checks what you asked it to. An agent that's stuck can make the build pass by asking for less: deleting a promise, adding a precondition, or marking code as unproved. Anthropic's own skill warns against this directly: "Never get a pass by weakening a contract, strengthening a <code>requires</code>, or adding <code>proved = False</code>, <code>unproved</code> or <code>axioms</code>, unless you were asked to."</p>
+<p>Nothing in the toolchain enforces that rule, so I built a tool that does. <a href="https://github.com/EuanSmith2/rattle-assure">rattle-assure</a> compares an agent's change against the original and flags any promise it dropped or assumption it added. It also lists everything a Rattle project takes on trust. It works as a command-line tool, as an MCP server for Claude, and as a GitHub Action.</p>
+<figure class="code"><figcaption>rattle-assure</figcaption><pre><code class="language-bash">pipx install git+https://github.com/EuanSmith2/rattle-assure
+rattle-assure . --base HEAD     # what did the agent give up?
+claude mcp add rattle-assure -- rattle-assure-mcp</code></pre></figure>
+</section>
+<section id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask about Rattle</h2><details><summary><h3>Does Claude know how to write Rattle?</h3></summary><p>Rattle was released after most models were trained, so give your agent the two Agent Skills that ship with Rattle (rattle and antt). They teach the syntax and the proof workflow.</p></details><details><summary><h3>Can AI-written Rattle code be trusted?</h3></summary><p>A checked proof guarantees the code meets its contract, given Rattle's trusted base. You still need to read the contracts, and check that an agent didn't weaken them to get a proof through.</p></details></section>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>Unofficial.</strong> This guide isn't made, endorsed or reviewed by Anthropic. Rattle is a research preview from Anthropic, released under the Apache 2.0 licence at <a href="https://github.com/anthropics/rattle">github.com/anthropics/rattle</a>. Not to be confused with Rattle, the R data-mining GUI.</p>
+    <p>Written by <a href="https://euansmith.net">Euan Smith</a>. Also by me: <a href="https://github.com/EuanSmith2/rattle-assure">rattle-assure</a>, a checker for what a Rattle program actually proves. Source and corrections: <a href="https://github.com/EuanSmith2/learn-rattle">github.com/EuanSmith2/learn-rattle</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

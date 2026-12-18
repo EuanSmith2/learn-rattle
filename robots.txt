@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://euansmith2.github.io/learn-rattle/sitemap.xml

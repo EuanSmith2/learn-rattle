@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Install Rattle (Anthropic) on Linux, Mac and Windows</title>
+<meta name="description" content="How to install Anthropic&#x27;s Rattle programming language: requirements, build commands, and options for Mac (Apple Silicon) and Windows users. Taken from the official README.">
+<meta name="keywords" content="install Rattle, Rattle install Mac, Rattle Apple Silicon, Rattle Windows, build Rattle from source, Rattle bootstrap">
+<meta name="author" content="Euan Smith">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://euansmith2.github.io/learn-rattle/install/">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn Rattle: an unofficial guide to Anthropic's programming language">
+<meta property="og:title" content="How to Install Rattle (Anthropic) on Linux, Mac and Windows">
+<meta property="og:description" content="How to install Anthropic&#x27;s Rattle programming language: requirements, build commands, and options for Mac (Apple Silicon) and Windows users. Taken from the official README.">
+<meta property="og:url" content="https://euansmith2.github.io/learn-rattle/install/">
+<meta property="og:image" content="https://euansmith2.github.io/learn-rattle/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rattle, Anthropic's programming language: an unofficial plain-English guide">
+<meta property="article:modified_time" content="2026-12-18T22:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Install Rattle (Anthropic) on Linux, Mac and Windows">
+<meta name="twitter:description" content="How to install Anthropic&#x27;s Rattle programming language: requirements, build commands, and options for Mac (Apple Silicon) and Windows users. Taken from the official README.">
+<meta name="twitter:image" content="https://euansmith2.github.io/learn-rattle/og.png">
+<link rel="icon" href="/learn-rattle/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/learn-rattle/style.css">
+<link rel="alternate" type="text/plain" href="https://euansmith2.github.io/learn-rattle/llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://euansmith2.github.io/learn-rattle/#site", "url": "https://euansmith2.github.io/learn-rattle/", "name": "Learn Rattle: an unofficial guide to Anthropic's programming language", "description": "What is Rattle, Anthropic's new Rust-like programming language? A plain-English guide to Rattle and AnTT: what it does, how it compares to Rust, how to install it, and how it works with AI agents.", "inLanguage": "en"}, {"@type": "TechArticle", "@id": "https://euansmith2.github.io/learn-rattle/install/#page", "url": "https://euansmith2.github.io/learn-rattle/install/", "headline": "How to install Rattle", "description": "How to install Anthropic's Rattle programming language: requirements, build commands, and options for Mac (Apple Silicon) and Windows users. Taken from the official README.", "dateModified": "2026-12-18T22:00:00+00:00", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Euan Smith", "url": "https://euansmith.net"}, "isPartOf": {"@id": "https://euansmith2.github.io/learn-rattle/#site"}, "about": {"@type": "ComputerLanguage", "name": "Rattle", "alternateName": ["Rattle programming language", "Anthropic Rattle", "Rattle lang"], "url": "https://github.com/anthropics/rattle", "creator": {"@type": "Organization", "name": "Anthropic", "url": "https://www.anthropic.com"}, "license": "https://www.apache.org/licenses/LICENSE-2.0"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rattle guide", "item": "https://euansmith2.github.io/learn-rattle/"}, {"@type": "ListItem", "position": 2, "name": "Install", "item": "https://euansmith2.github.io/learn-rattle/install/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does it take to install Rattle?", "acceptedAnswer": {"@type": "Answer", "text": "Building the compiler from source takes four to six hours on a 12-core machine with 32 GB of memory, according to Anthropic's README."}}, {"@type": "Question", "name": "Is there a Rattle installer or download?", "acceptedAnswer": {"@type": "Answer", "text": "Not from Anthropic. You build it from source. Some community projects publish prebuilt binaries, which are unofficial."}}, {"@type": "Question", "name": "Does Rattle work on Apple Silicon?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rattle currently supports only x86-64 Linux. Use an x86-64 Linux machine, such as a cloud VM."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/learn-rattle/"><span class="mark" aria-hidden="true">⟡</span> learn rattle</a>
+    <nav class="site-nav" aria-label="Guide"><a href="/learn-rattle/">Overview</a><a href="/learn-rattle/rattle-vs-rust/">Rattle vs Rust</a><a href="/learn-rattle/install/" aria-current="page">Install</a><a href="/learn-rattle/hello-world/">Hello world</a><a href="/learn-rattle/ai/">Rattle + AI</a><a href="/learn-rattle/resources/">Resources</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<article>
+<p class="kicker">Setup</p>
+<h1>How to install Rattle</h1>
+<p class="lede">Rattle has no installer yet. You build it from source on x86-64 Linux, which takes a few hours. Here's what you need, the exact commands, and what to do if you're on a Mac or Windows.</p>
+<p class="meta">Updated 18 December 2026 · Every fact links back to <a href="https://github.com/anthropics/rattle">Anthropic's repository</a></p>
+
+<section>
+<h2>Before you start: what Rattle needs</h2>
+<p>From the <a href="https://github.com/anthropics/rattle/blob/main/rattle/README.md">official README</a>, building Rattle from source needs:</p>
+<ul class="ticks">
+<li><strong>x86-64 Linux</strong> with an AVX2-capable processor</li>
+<li><strong>32 GB of memory</strong> for the first build (16 GB to use it afterwards)</li>
+<li>About <strong>10 GB of disk</strong></li>
+<li><code>gcc</code>, <a href="https://rustup.rs">rustup</a>, <a href="https://bazel.build/install/bazelisk">Bazelisk</a> installed as <code>bazel</code>, Bash 4.4+, GNU coreutils 8.31+, and network access</li>
+<li><strong>Four to six hours</strong> on a 12-core machine</li>
+</ul>
+<p>There's no installer or download yet. You build the compiler yourself, and the build compiles the compiler several times over.</p>
+</section>
+
+<section>
+<h2>Build Rattle on Linux</h2>
+<p>These are the commands from Anthropic's README:</p>
+<figure class="code"><figcaption>Build the compiler (4 to 6 hours)</figcaption><pre><code class="language-bash">git clone https://github.com/anthropics/rattle.git
+cd rattle/rattle
+(cd ../antt &amp;&amp; rustup target add x86_64-unknown-linux-musl)
+./bootstrap.sh</code></pre></figure>
+<p>The finished compiler ends up at <code>build/rattle</code>. Anthropic warns that "a healthy run can be silent for an hour," so don't kill it because it looks stuck.</p>
+<p>Then check it works by proving and running a small program that copies its input:</p>
+<figure class="code"><figcaption>Prove a program, then run it</figcaption><pre><code class="language-bash">echo hello | bazel run //tests/programs/cat</code></pre></figure>
+<p>The first build also checks the standard library's proofs, which Anthropic says takes about 5 minutes on 12 cores.</p>
+</section>
+
+<section>
+<h2>Installing Rattle on a Mac</h2>
+<p>Rattle doesn't run on macOS. It targets x86-64 Linux only, and Apple Silicon Macs are ARM. Your options:</p>
+<ol class="steps">
+<li><strong>A cloud Linux machine.</strong> A GitHub Codespace or any cloud VM with an x86-64 CPU, 32 GB of memory and 8+ cores can run the build. Check the provider's pricing and free allowance first, since the build runs for hours.</li>
+<li><strong>An x86-64 Linux PC</strong> you already own, if it has enough memory.</li>
+<li><strong>Not recommended: x86 emulation in Docker on an M-series Mac.</strong> Emulating x86 is much slower, and the build already takes hours on real hardware.</li>
+</ol>
+<p>Community projects have started publishing prebuilt binaries and Docker images, and someone is working on an Apple Silicon port. They're listed on the <a href="/learn-rattle/resources/">resources page</a>. They're unofficial: for a language whose whole point is trust, building from Anthropic's source is the safer choice.</p>
+</section>
+
+<section>
+<h2>Installing Rattle on Windows</h2>
+<p>There's no Windows version. <a href="https://learn.microsoft.com/windows/wsl/">WSL2</a> gives you a real x86-64 Linux environment on an Intel or AMD PC, which meets the platform requirement if the PC has enough memory. We haven't tested the build under WSL2. One upstream issue reports that AnTT can't check files checked out with Windows line endings, so clone inside the Linux filesystem, not on a Windows drive.</p>
+</section>
+
+<section>
+<h2>Using Rattle with an AI coding agent</h2>
+<p>Anthropic ships two <a href="https://github.com/anthropics/rattle/tree/main/skills">Agent Skills</a> with Rattle, one for Rattle and one for AnTT, in the open Agent Skills format. Copy them into your tool's skills folder, as the README suggests. More on the <a href="/learn-rattle/ai/">Rattle and AI page</a>.</p>
+</section>
+<section id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask about Rattle</h2><details><summary><h3>How long does it take to install Rattle?</h3></summary><p>Building the compiler from source takes four to six hours on a 12-core machine with 32 GB of memory, according to Anthropic's README.</p></details><details><summary><h3>Is there a Rattle installer or download?</h3></summary><p>Not from Anthropic. You build it from source. Some community projects publish prebuilt binaries, which are unofficial.</p></details><details><summary><h3>Does Rattle work on Apple Silicon?</h3></summary><p>No. Rattle currently supports only x86-64 Linux. Use an x86-64 Linux machine, such as a cloud VM.</p></details></section>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>Unofficial.</strong> This guide isn't made, endorsed or reviewed by Anthropic. Rattle is a research preview from Anthropic, released under the Apache 2.0 licence at <a href="https://github.com/anthropics/rattle">github.com/anthropics/rattle</a>. Not to be confused with Rattle, the R data-mining GUI.</p>
+    <p>Written by <a href="https://euansmith.net">Euan Smith</a>. Also by me: <a href="https://github.com/EuanSmith2/rattle-assure">rattle-assure</a>, a checker for what a Rattle program actually proves. Source and corrections: <a href="https://github.com/EuanSmith2/learn-rattle">github.com/EuanSmith2/learn-rattle</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

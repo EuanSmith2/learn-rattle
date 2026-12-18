@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattle Hello World and Your First Contract</title>
+<meta name="description" content="Write your first Rattle program: hello world in Anthropic&#x27;s Rattle language, the crate layout, and a first contract with requires and ensures, explained in plain English.">
+<meta name="keywords" content="Rattle hello world, Rattle example, Rattle tutorial, Rattle contract, requires ensures, Rattle getting started">
+<meta name="author" content="Euan Smith">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://euansmith2.github.io/learn-rattle/hello-world/">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn Rattle: an unofficial guide to Anthropic's programming language">
+<meta property="og:title" content="Rattle Hello World and Your First Contract">
+<meta property="og:description" content="Write your first Rattle program: hello world in Anthropic&#x27;s Rattle language, the crate layout, and a first contract with requires and ensures, explained in plain English.">
+<meta property="og:url" content="https://euansmith2.github.io/learn-rattle/hello-world/">
+<meta property="og:image" content="https://euansmith2.github.io/learn-rattle/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rattle, Anthropic's programming language: an unofficial plain-English guide">
+<meta property="article:modified_time" content="2026-12-18T22:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rattle Hello World and Your First Contract">
+<meta name="twitter:description" content="Write your first Rattle program: hello world in Anthropic&#x27;s Rattle language, the crate layout, and a first contract with requires and ensures, explained in plain English.">
+<meta name="twitter:image" content="https://euansmith2.github.io/learn-rattle/og.png">
+<link rel="icon" href="/learn-rattle/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/learn-rattle/style.css">
+<link rel="alternate" type="text/plain" href="https://euansmith2.github.io/learn-rattle/llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://euansmith2.github.io/learn-rattle/#site", "url": "https://euansmith2.github.io/learn-rattle/", "name": "Learn Rattle: an unofficial guide to Anthropic's programming language", "description": "What is Rattle, Anthropic's new Rust-like programming language? A plain-English guide to Rattle and AnTT: what it does, how it compares to Rust, how to install it, and how it works with AI agents.", "inLanguage": "en"}, {"@type": "TechArticle", "@id": "https://euansmith2.github.io/learn-rattle/hello-world/#page", "url": "https://euansmith2.github.io/learn-rattle/hello-world/", "headline": "Hello world in Rattle", "description": "Write your first Rattle program: hello world in Anthropic's Rattle language, the crate layout, and a first contract with requires and ensures, explained in plain English.", "dateModified": "2026-12-18T22:00:00+00:00", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Euan Smith", "url": "https://euansmith.net"}, "isPartOf": {"@id": "https://euansmith2.github.io/learn-rattle/#site"}, "about": {"@type": "ComputerLanguage", "name": "Rattle", "alternateName": ["Rattle programming language", "Anthropic Rattle", "Rattle lang"], "url": "https://github.com/anthropics/rattle", "creator": {"@type": "Organization", "name": "Anthropic", "url": "https://www.anthropic.com"}, "license": "https://www.apache.org/licenses/LICENSE-2.0"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rattle guide", "item": "https://euansmith2.github.io/learn-rattle/"}, {"@type": "ListItem", "position": 2, "name": "Hello world", "item": "https://euansmith2.github.io/learn-rattle/hello-world/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What file extension does Rattle use?", "acceptedAnswer": {"@type": "Answer", "text": "Rattle source files end in .rt. Code without contracts can also use .rs files, which use the Rust dialect."}}, {"@type": "Question", "name": "Can Rattle print text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with println!. A main that prints has to be marked unconfined, so it can't also be total or have an ensures contract."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/learn-rattle/"><span class="mark" aria-hidden="true">⟡</span> learn rattle</a>
+    <nav class="site-nav" aria-label="Guide"><a href="/learn-rattle/">Overview</a><a href="/learn-rattle/rattle-vs-rust/">Rattle vs Rust</a><a href="/learn-rattle/install/">Install</a><a href="/learn-rattle/hello-world/" aria-current="page">Hello world</a><a href="/learn-rattle/ai/">Rattle + AI</a><a href="/learn-rattle/resources/">Resources</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<article>
+<p class="kicker">First program</p>
+<h1>Hello world in Rattle</h1>
+<p class="lede">Your first Rattle program, then your first contract, the part that makes Rattle different from every language you've used.</p>
+<p class="meta">Updated 18 December 2026 · Every fact links back to <a href="https://github.com/anthropics/rattle">Anthropic's repository</a></p>
+
+<section>
+<h2>Hello, world</h2>
+<p>The easiest way into Rattle is its Rust dialect. Anthropic's <a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/first_programs">first programs</a> are ordinary Rust programs whose only change is the first line, so a hello world looks like this:</p>
+<figure class="code"><figcaption>src/main.rt</figcaption><pre><code class="language-rattle">#![dialect(Rust)]
+
+fn main() {
+    println!(&quot;Hello, world!&quot;);
+}</code></pre></figure>
+<p>Every Rattle crate also needs a Bazel file. This one is from the <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">official guide</a>:</p>
+<figure class="code"><figcaption>BUILD.bazel</figcaption><pre><code class="language-python">load(&quot;@rattle//bazel:rules.bzl&quot;, &quot;rattle_binary&quot;)
+
+rattle_binary(
+    name = &quot;program&quot;,
+    deps = [&quot;@rattle//library/std&quot;],
+)</code></pre></figure>
+<p class="note">Honest note: Anthropic's repository doesn't contain a literal hello world. The program above follows the pattern of its first programs and the guide's crate layout. See <a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/outside">tests/outside</a> for using Rattle from your own Bazel project.</p>
+<p>Building a crate also verifies it. With no contracts, that proves only that the program is safe. As the guide puts it, it "may still panic, run forever or print the wrong answer."</p>
+</section>
+
+<section>
+<h2>Your first contract</h2>
+<p>This is where Rattle stops being Rust. A contract says what a function promises. Here's the first one in the guide:</p>
+<figure class="code"><figcaption>From the official Rattle guide</figcaption><pre><code class="language-rattle">#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}</code></pre></figure>
+<ul class="ticks">
+<li><code>#[total]</code> promises the function never panics and always finishes.</li>
+<li><code>ensures</code> is the promise about the result. Here, it equals <code>larger x y</code>, a definition written separately in the crate's <code>specs/</code> folder.</li>
+<li>The <code>≡</code> symbol is equality in AnTT, the language contracts are written in.</li>
+</ul>
+<p>If the code doesn't match the promise, the build fails. You don't ship until the proof checks.</p>
+</section>
+
+<section>
+<h2>How a Rattle project is laid out</h2>
+<table class="facts">
+<tr><th scope="row"><code>src/</code></th><td>Your code and its contracts, in <code>.rt</code> files</td></tr>
+<tr><th scope="row"><code>specs/</code></th><td>Definitions that contracts use, written in AnTT</td></tr>
+<tr><th scope="row"><code>proofs/</code></th><td>The proofs, also in AnTT</td></tr>
+<tr><th scope="row"><code>lemmas/</code></th><td>Proofs that other crates can import</td></tr>
+<tr><th scope="row"><code>BUILD.bazel</code></th><td>A <code>rattle_library</code> or <code>rattle_binary</code> rule</td></tr>
+</table>
+<p>To know what a crate promises, you only need to read its contracts, its <code>specs/</code> and its Bazel file. AnTT checks the proofs for you.</p>
+</section>
+
+<section>
+<h2>Next steps</h2>
+<p>Read the <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">official guide</a> (Anthropic estimates about 5,000 tokens, a short read), then the <a href="https://github.com/anthropics/rattle/blob/main/antt/docs/primer.md">AnTT primer</a>. To see bigger programs, look at the <a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/first_programs">first programs</a>: a bank, a game of life, a dungeon crawl, a grocery receipt and more.</p>
+</section>
+<section id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask about Rattle</h2><details><summary><h3>What file extension does Rattle use?</h3></summary><p>Rattle source files end in .rt. Code without contracts can also use .rs files, which use the Rust dialect.</p></details><details><summary><h3>Can Rattle print text?</h3></summary><p>Yes, with println!. A main that prints has to be marked unconfined, so it can't also be total or have an ensures contract.</p></details></section>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>Unofficial.</strong> This guide isn't made, endorsed or reviewed by Anthropic. Rattle is a research preview from Anthropic, released under the Apache 2.0 licence at <a href="https://github.com/anthropics/rattle">github.com/anthropics/rattle</a>. Not to be confused with Rattle, the R data-mining GUI.</p>
+    <p>Written by <a href="https://euansmith.net">Euan Smith</a>. Also by me: <a href="https://github.com/EuanSmith2/rattle-assure">rattle-assure</a>, a checker for what a Rattle program actually proves. Source and corrections: <a href="https://github.com/EuanSmith2/learn-rattle">github.com/EuanSmith2/learn-rattle</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
