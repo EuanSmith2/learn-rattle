@@ -1,5 +1,7 @@
 # Learn Rattle: Anthropic's programming language, explained
 
+> **Setting up an AI agent to write Rattle?** The copy-paste agent prompt and the proof-cheat checker live in **[rattle-assure](https://github.com/EuanSmith2/rattle-assure)**. ⭐ Star that one.
+
 **Read it here: [euansmith2.github.io/learn-rattle](https://euansmith2.github.io/learn-rattle/)**
 
 A plain-English guide to **Rattle**, the Rust-like programming language Anthropic released on GitHub on 17 December 2026 ([anthropics/rattle](https://github.com/anthropics/rattle)). Rattle lets a computer check proofs that your code is correct, all the way down to the machine code it compiles to.
