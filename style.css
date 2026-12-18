@@ -108,3 +108,12 @@ table.compare tbody th { font-weight: 600; color: var(--ink-2); width: 26%; }
 /* footer */
 .site-foot { border-top: 1px solid var(--rule); background: var(--paper-2); font-size: .88rem; color: var(--ink-2); padding: 22px 0 30px; }
 .site-foot p { max-width: none; }
+
+/* install banner */
+.install { margin: 0 0 30px; padding: 18px 18px 16px; border: 1px solid var(--accent); border-radius: 12px; background: var(--paper-2); }
+.install-title { font: 700 clamp(1.25rem, 4.2vw, 1.7rem)/1.2 var(--serif); margin: 0 0 12px; }
+.install-row { display: flex; gap: 8px; align-items: stretch; }
+.install-row code { flex: 1; min-width: 0; display: block; white-space: normal; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-ink); padding: 12px 14px; border-radius: 8px; font-size: .92rem; }
+.copy { flex: none; font: 700 .9rem var(--sans); background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 0 16px; cursor: pointer; }
+.copy:hover { background: var(--accent-ink); }
+.install-note { margin: 12px 0 0; font-size: .95rem; color: var(--ink-2); max-width: none; }

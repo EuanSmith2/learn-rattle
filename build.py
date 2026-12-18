@@ -128,6 +128,14 @@ def render(page: dict) -> str:
   </div>
 </header>
 <main id="main" class="wrap">
+<section class="install" aria-labelledby="install-h">
+  <p id="install-h" class="install-title">⬇️ Set up Rattle in Claude Code, one paste</p>
+  <div class="install-row">
+    <code id="install-cmd">/plugin install rattle-assure --marketplace EuanSmith2/rattle-assure</code>
+    <button type="button" class="copy" data-copy="install-cmd">Copy</button>
+  </div>
+  <p class="install-note">Then tell Claude <strong>"set me up with Rattle"</strong>. It builds Rattle, loads Anthropic's skills and catches your agent faking proofs. <a href="https://github.com/EuanSmith2/rattle-assure">⭐ Star rattle-assure on GitHub</a></p>
+</section>
 <article>
 <p class="kicker">{page.get("kicker", "Unofficial guide")}</p>
 <h1>{page["h1"]}</h1>
@@ -142,6 +150,15 @@ def render(page: dict) -> str:
     <p>Written by <a href="https://euansmith.net">Euan Smith</a>. Also by me: <a href="https://github.com/EuanSmith2/rattle-assure">rattle-assure</a>, a checker for what a Rattle program actually proves. Source and corrections: <a href="https://github.com/EuanSmith2/learn-rattle">github.com/EuanSmith2/learn-rattle</a>.</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll("button.copy").forEach(function (b) {{
+  b.addEventListener("click", function () {{
+    var t = document.getElementById(b.dataset.copy).textContent;
+    var done = function () {{ b.textContent = "Copied"; setTimeout(function () {{ b.textContent = "Copy"; }}, 1500); }};
+    if (navigator.clipboard) {{ navigator.clipboard.writeText(t).then(done, function () {{}}); }}
+  }});
+}});
+</script>
 </body>
 </html>
 """
